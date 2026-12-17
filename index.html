@@ -8,12 +8,20 @@
 <style>
   :root { --tpl:url('template.jpg'); --teal:#0a9fbb; --deep:#07688d; --txt:#1d2b36; --mut:#6b7a86; --red:#c62828; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:'Tajawal',Tahoma,sans-serif; background:#055a78; color:var(--txt); }
-  .page { max-width:640px; min-height:100vh; margin:0 auto; display:flex; flex-direction:column;
-          background:linear-gradient(180deg,#0bacc6 0%,#0993b1 45%,#0882a3 100%); box-shadow:0 0 40px rgba(0,0,0,.25); }
-  .hdr { aspect-ratio:1200/170; background:var(--tpl) top/100% auto no-repeat, #0bb0c9; }
-  .ftr { aspect-ratio:1200/260; background:var(--tpl) center 90.43%/100% auto no-repeat, #087c9e; margin-top:-1px; }
-  .org { background:#07678d; color:#fff; text-align:center; font-size:14px; font-weight:500; padding:12px 16px 18px; line-height:1.7; }
+  html { background:#07678d; }
+  body { margin:0; min-height:100vh; overflow-x:hidden; font-family:'Tajawal',Tahoma,sans-serif; color:var(--txt);
+         background:linear-gradient(180deg,#0bb2cb 0%,#0aa6c1 30%,#0993b1 60%,#0881a2 82%,#076d92 100%); }
+  .page { max-width:640px; min-height:100vh; margin:0 auto; display:flex; flex-direction:column; }
+  /* الشعار والأمواج من القالب، مع تلاشي الأطراف حتى تندمج مع الخلفية بدون حواف */
+  .hdr { aspect-ratio:1200/170; background:var(--tpl) top/100% auto no-repeat;
+         -webkit-mask-image:radial-gradient(ellipse 34% 95% at 78% 45%,#000 70%,transparent 100%);
+                 mask-image:radial-gradient(ellipse 34% 95% at 78% 45%,#000 70%,transparent 100%); }
+  .ftr { width:100vw; margin-inline:calc(50% - 50vw); aspect-ratio:1200/260; position:relative;
+         display:flex; align-items:flex-end; justify-content:center;
+         background:var(--tpl) center 90.43%/100% auto no-repeat;
+         -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);
+                 mask-image:linear-gradient(180deg,transparent 0%,#000 45%); }
+  .org { color:#fff; text-align:center; font-size:14px; font-weight:500; padding:10px 16px 16px; line-height:1.7; text-shadow:0 1px 3px rgba(0,0,0,.25); }
   .main { flex:1; padding:8px 20px 24px; }
   h1 { color:#fff; font-size:26px; font-weight:700; margin:6px 0 4px; text-align:center; }
   .lead { color:rgba(255,255,255,.88); text-align:center; margin:0 0 18px; font-size:15px; }
@@ -77,8 +85,7 @@
     </div>
   </div>
 
-  <div class="ftr"></div>
-  <div class="org">تجمع الحدود الشمالية الصحي - الموارد البشرية - إدارة الأنظمة والرواتب</div>
+  <div class="ftr"><div class="org">تجمع الحدود الشمالية الصحي - الموارد البشرية - إدارة الأنظمة والرواتب</div></div>
 </div>
 
 <script>
